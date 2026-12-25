@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فولت | إلكترونيات وأجهزة ذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1726;--mut:#5b6b82;--bg:#f6f8fb;--card:#fff;--brand:#1652f0;--brand2:#00c2a8;--line:#e3e8f0;--r:18px}
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+.topbar{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:9px}
+.hdr{display:flex;align-items:center;gap:18px;padding:16px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:9}
+.logo{font-weight:800;font-size:24px;letter-spacing:-.5px}.logo span{color:var(--brand)}
+.hdr nav{display:flex;gap:18px;margin-inline-start:auto;font-size:15px;color:var(--mut)}
+.hdr nav a:hover{color:var(--brand)}
+.cart{margin-inline-start:14px;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:600;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center;padding:46px 22px;max-width:1080px;margin:auto}
+.hero small{color:var(--brand);font-weight:700;font-size:14px}
+.hero h1{font-size:44px;line-height:1.25;margin:10px 0 14px}
+.hero p{color:var(--mut);font-size:17px;line-height:1.8;margin:0 0 22px}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 24px;border-radius:14px;font-weight:700;border:0;font-family:inherit;cursor:pointer;font-size:16px}
+.btn.ghost{background:#fff;color:var(--brand);border:1.5px solid var(--brand)}
+.hero-art{background:linear-gradient(135deg,#e8efff,#dffaf4);border-radius:26px;min-height:260px;display:grid;place-items:center;font-size:96px}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1080px;margin:0 auto 8px;padding:0 22px}
+.cats a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;font-weight:600;font-size:15px}
+.cats a:hover{border-color:var(--brand);color:var(--brand)}
+.wrap{max-width:1080px;margin:auto;padding:34px 22px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-h h2{font-size:26px;margin:0}.sec-h p{color:var(--mut);margin:0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;font-size:56px;background:linear-gradient(135deg,#eef3ff,#f2fbf9)}
+.body{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.tag{align-self:flex-start;background:#eaf1ff;color:var(--brand);font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px}
+.card h3{margin:2px 0 0;font-size:17px}
+.card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.7}
+.price{display:flex;align-items:center;gap:10px;margin-top:8px}
+.price b{font-size:18px}.price s{color:#93a1b5;font-size:14px}
+.add{margin-top:10px;background:#0f1c33;color:#fff;border:0;border-radius:11px;padding:11px;font-family:inherit;font-weight:600;cursor:pointer}
+.banner{background:linear-gradient(120deg,#1652f0,#00c2a8);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:20px auto;max-width:1036px}
+.banner h2{margin:0;font-size:23px;line-height:1.5}
+.banner form{display:flex;gap:10px}
+.banner input{flex:1;border:0;border-radius:12px;padding:13px;font-family:inherit;font-size:15px}
+.banner button{background:#0e1726;color:#fff;border:0;border-radius:12px;padding:13px 20px;font-family:inherit;font-weight:700;cursor:pointer}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.feat b{display:block;margin-bottom:6px}.feat p{margin:0;color:var(--mut);font-size:14px;line-height:1.7}
+.ftr{background:#0b1220;color:#c8d2e3;margin-top:34px;padding:34px 22px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:20px}
+.ftr .logo{color:#fff}.ftr p{font-size:14px;line-height:1.8;margin:8px 0 0}
+.ftr h4{margin:0 0 8px;color:#fff;font-size:15px}
+.badge{position:fixed;inset-inline-start:16px;bottom:16px;background:#0e1726;color:#fff;font-size:12px;padding:7px 12px;border-radius:999px;opacity:.9}
+.toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;background:#0e1726;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;transition:.25s}
+.toast.on{opacity:1}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:26px 18px}.hero h1{font-size:32px}.hero-art{min-height:190px;font-size:72px}.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.banner{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.ftr{grid-template-columns:1fr}}
+</style></head><body>
+<div class="topbar">شحن مجاني للطلبات فوق ٢٠٠٠ ج.م · ضمان سنة على كل الأجهزة · الدفع عند الاستلام</div>
+<header class="hdr"><a class="logo" href="#">فولت<span>.</span></a>
+<nav><a href="#shop">المتجر</a><a href="#about">ليه فولت</a><a href="#contact">تواصل معانا</a></nav>
+<button class="cart" id="cartBtn">السلة <span id="count">٠</span></button></header>
+<main>
+<section class="hero"><div><small>عروض الأسبوع · لحد ٢٥٪ خصم</small>
+<h1>أجهزة ذكية<br>بأسعار منطقية</h1>
+<p>سماعات وساعات وشواحن وإكسسوارات مختارة، بضمان سنة وتوصيل لكل محافظات مصر في ٢-٤ أيام.</p>
+<a class="btn" href="#shop">اتفرج على المتجر</a></div>
+<div class="hero-art">🎧</div></section>
+<section class="cats"><a href="#shop">سماعات</a><a href="#shop">ساعات ذكية</a><a href="#shop">شواحن</a><a href="#shop">إكسسوارات</a></section>
+<section class="wrap" id="shop"><div class="sec-h"><h2>وصل حديثاً</h2><p>أسعار شاملة الضريبة</p></div><div class="grid" id="grid"></div></section>
+<section class="banner"><h2>اشترك في النشرة واحصل على خصم ١٠٪ على أول طلب</h2>
+<form onsubmit="event.preventDefault();toast('تم الاشتراك ✓')"><input type="email" placeholder="بريدك الإلكتروني" required><button>اشترك</button></form></section>
+<section class="wrap" id="about"><div class="sec-h"><h2>ليه فولت؟</h2></div><div class="feat">
+<div><b>ضمان سنة</b><p>كل جهاز بضمان محلي سنة كاملة وقطع غيار أصلية.</p></div>
+<div><b>توصيل سريع</b><p>٢-٤ أيام لكل المحافظات، والدفع عند الاستلام متاح.</p></div>
+<div><b>استبدال ١٤ يوم</b><p>لو الجهاز مش عاجبك، استبدله خلال ١٤ يوم من الاستلام.</p></div></div></section>
+</main>
+<footer class="ftr" id="contact"><div><div class="logo">فولت<span>.</span></div><p>إلكترونيات وأجهزة ذكية بأسعار معقولة. توصيل لكل محافظات مصر.</p></div>
+<div><h4>تواصل معانا</h4><p>واتساب: 0100 000 0000<br>القاهرة، مصر</p></div>
+<div><h4>المتجر</h4><p>سماعات · ساعات<br>شواحن · إكسسوارات</p></div></footer>
+<div class="ftr" style="margin-top:0;padding-top:0"><div class="credit" style="grid-column:1/-1;font-size:13px">تصميم وتطوير: اسماعيل محمد</div></div>
+<span class="badge">نموذج تجريبي</span><div class="toast" id="toast"></div>
+<script>
+const P=[
+{n:"سماعة بلوتوث لاسلكية",c:"سماعات",p:1250,o:1590,e:"🎧",d:"عزل للضوضاء وبطارية ٣٠ ساعة مع علبة الشحن.",t:"الأكثر مبيعاً"},
+{n:"ساعة ذكية رياضية",c:"ساعات",p:1850,o:2200,e:"⌚",d:"قياس النبض والأكسجين، ومقاومة للماء، وإشعارات الموبايل.",t:"جديد"},
+{n:"شاحن سريع ٦٥ واط",c:"شواحن",p:690,o:null,e:"🔌",d:"منفذين USB-C وUSB-A، يشحن اللابتوب والموبايل.",t:null},
+{n:"باور بانك ٢٠٠٠٠",c:"شواحن",p:950,o:1200,e:"🔋",d:"سعة كبيرة وشحن سريع، يشحن الموبايل ٤ مرات.",t:"عرض"},
+{n:"كيبورد ميكانيكي",c:"إكسسوارات",p:1450,o:null,e:"⌨️",d:"مفاتيح ميكانيكية وإضاءة خلفية، عربي وإنجليزي.",t:null},
+{n:"سماعة أذن رياضية",c:"سماعات",p:780,o:990,e:"🎵",d:"تثبيت محكم أثناء الجري ومقاومة للعرق.",t:"عرض"}];
+const money=n=>n.toLocaleString('ar-EG')+' ج.م';
+document.getElementById('grid').innerHTML=P.map(x=>`<article class="card"><div class="thumb">${x.e}</div><div class="body">${x.t?`<span class="tag">${x.t}</span>`:''}<h3>${x.n}</h3><p>${x.d}</p><div class="price"><b>${money(x.p)}</b>${x.o?`<s>${money(x.o)}</s>`:''}</div><button class="add" onclick="add('${x.n}')">أضف للسلة</button></div></article>`).join('');
+let c=0;function add(n){c++;document.getElementById('count').textContent=c.toLocaleString('ar-EG');toast('تمت إضافة '+n)}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+document.getElementById('cartBtn').onclick=()=>toast(c?`السلة فيها ${c} منتج`:'السلة فاضية');
+</script></body></html>
